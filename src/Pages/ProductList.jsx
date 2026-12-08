@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import "./ProductList.css";
 
+
 function ProductList({ products, onDeleteProduct, onUpdateProduct }) {
   const [editingIndex, setEditingIndex] = useState(null);
   const [editForm, setEditForm] = useState({
@@ -95,6 +96,9 @@ function ProductList({ products, onDeleteProduct, onUpdateProduct }) {
                   <button type="button" onClick={() => setEditingIndex(null)}>
                     Cancel
                   </button>
+                  <Link to={`/products/${index}`} className="view-btn">
+  View Details
+</Link>
                 </form>
               ) : (
                 <>
@@ -121,6 +125,12 @@ function ProductList({ products, onDeleteProduct, onUpdateProduct }) {
                   >
                     Delete
                   </button>
+                  <Link
+                    to={`/products/${index}`}
+                    className="product-card-view"
+                  >
+                    View Details
+                  </Link>
                 </>
               )}
             </li>

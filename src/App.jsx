@@ -12,6 +12,8 @@ import ProductList from "./Pages/ProductList";
 
 import "./App.css";
 
+import ProductDetails from "./Components/ProductDetails";
+
 function App() {
   const [products, setProducts] = useState([]);
 
@@ -66,6 +68,11 @@ function App() {
                 onUpdateProduct={handleUpdateProduct}
               />
             }
+          />
+
+          <Route
+            path="/products/:index"
+            element={<ProductDetails products={products} />}
           />
         </Routes>
         
